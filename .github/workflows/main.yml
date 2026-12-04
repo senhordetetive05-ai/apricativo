@@ -11,6 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Extrair o zip do app
+        run: |
+          ls
+          unzip -q "$(ls *.zip | head -n1)" -d project
+          ls project
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -23,9 +29,10 @@ jobs:
           gradle-version: "8.9"
 
       - name: Build debug APK
+        working-directory: project
         run: gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: MilkFolder-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: project/build/../app/build/outputs/apk/debug/*.apk
